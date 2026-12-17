@@ -8,17 +8,33 @@
 import SwiftUI
 
 struct ContentView: View {
+    let appState: AppState
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if let home = appState.homeViewModel, appState.session != nil {
+                MainTabView(home: home, onLogout: appState.logout)
+            } else {
+                LoginScreen(appState: appState)
+            }
         }
-        .padding()
+        .tint(.blue)
     }
 }
 
-#Preview {
-    ContentView()
+private struct LoginScreen: View {
+    @State private var viewModel: LoginViewModel
+
+    init(appState: AppState) {
+        _viewModel = State(initialValue: AppDependencies.makeLoginViewModel(state: appState))
+    }
+
+    var body: some View {
+        LoginView(viewModel: viewModel)
+    }
 }
+#if DEBUG
+#Preview {
+    ContentView(appState: PreviewDependencies.makeAppState())
+}
+#endif

@@ -1,4 +1,4 @@
-#  # Banking App
+#  # RetailBanking App Prototype
 
 A SwiftUI retail banking demonstration. Sign in with `testuser` and `Password123.` (including the final period).
 
